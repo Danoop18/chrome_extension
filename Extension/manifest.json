@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Medical Data Extractor",
+  "version": "1.0",
+  "description": "Extrae datos de pacientes para integración con sistema de laboratorio",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>" // O específica la URL de origen si la extracción solo ocurre en una URL
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extraer Datos Médicos"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
